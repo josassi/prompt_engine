@@ -435,6 +435,7 @@ To prevent user fatigue, we implement a "Token Bucket" or "Sliding Window" check
 - [ ] **Event-trigger deadline**: Decide whether event-triggered enrollments anchor `expires_at` to `clinical_recommendation.recommended_action_date + goal_completion_window` instead of `enrolled_at + goal_completion_window`.
 - [ ] **Segment versioning**: Snapshot `segment.definition` on each enrollment (`segment_version`), so analytics know which rules applied.
 - [ ] **Segment analytics**: `segment_snapshot` (segment, node id, computed_at, person count) written by the daily segment job.
+- [ ] **Approval flow management module**: Proposed prompts (`nudge_definition`, steps and `message_template` content) must be approved by reviewers such as Legal and Privacy before they can go live. Needs: configurable approval stages / required reviewer roles per nudge (e.g. sensitivity or category decides who must sign off), a status lifecycle (`draft` → `in_review` → `approved` / `rejected` → `active`), reviewer comments and an append-only audit trail (who approved what version, and when), and approval tied to a content version so any edit to an approved template resets it to `in_review`. The engine must never enroll or send for a nudge that isn't `approved`. Related: #4 Sensitive content, #13 Event nudges can't be switched off, #14 Content versioning.
 
 ### Known Limitations
 
@@ -479,5 +480,3 @@ To prevent user fatigue, we implement a "Token Bucket" or "Sliding Window" check
 - [ ] **26. Assignment consistency**: Random per enrollment, so the same person can be control once and variant the next time. Use hash-based assignment on `person_id`.
 - [ ] **27. Allocation validation**: `allocation_percent` isn't checked to sum to 100.
 - [ ] **28. Global holdout**: No way to measure the whole program's effect, only per nudge.
-
-test
